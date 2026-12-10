@@ -1,4 +1,4 @@
-import { ModeContext } from '@atlas-viewer/atlas';
+import { ModeContext } from '@atlas-viewer/atlas/canvas';
 import { createContext, useContext, useEffect } from 'react';
 import type { StoreApi } from 'zustand';
 import { useStore } from 'zustand';

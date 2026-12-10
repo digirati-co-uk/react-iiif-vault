@@ -1,4 +1,4 @@
-import { AtlasAuto, type AtlasProps, type Preset } from '@atlas-viewer/atlas';
+import { AtlasAuto, type AtlasProps, type Preset } from '@atlas-viewer/atlas/canvas';
 import React, { type ReactNode, useCallback, useMemo, useState } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 import { useStore } from 'zustand';

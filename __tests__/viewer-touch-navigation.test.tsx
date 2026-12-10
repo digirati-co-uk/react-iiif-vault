@@ -1,12 +1,12 @@
-import type { AtlasProps } from '@atlas-viewer/atlas';
+import type { AtlasProps } from '@atlas-viewer/atlas/canvas';
 import { cleanup, render } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 import { Viewer } from '../src/canvas-panel/Viewer';
 
 const atlas = vi.hoisted(() => ({ props: null as AtlasProps | null }));
 
-vi.mock('@atlas-viewer/atlas', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@atlas-viewer/atlas')>()),
+vi.mock('@atlas-viewer/atlas/canvas', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@atlas-viewer/atlas/canvas')>()),
   AtlasAuto: (props: AtlasProps) => {
     atlas.props = props;
     return null;

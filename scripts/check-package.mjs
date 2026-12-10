@@ -15,7 +15,7 @@ function run(command, args, cwd = root) {
 console.log(`Package consumers: ${temporary}`);
 const archive = resolve(temporary, 'react-iiif-vault.tgz');
 run('pnpm', ['pack', '--out', archive]);
-for (const [react, reconciler, atlas] of [['19.2.0', '0.33.0', '3.2.1']]) {
+for (const [react, reconciler, atlas] of [['19.2.0', '0.33.0', '3.4.0']]) {
   const consumer = resolve(temporary, `react-${react}`);
   run('mkdir', ['-p', consumer]);
   writeFileSync(resolve(consumer, 'package.json'), JSON.stringify({ private: true, type: 'module' }));

@@ -12,11 +12,11 @@ importers:
         specifier: ^0.27.13
         version: 0.27.13(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@iiif/helpers':
-        specifier: ^4.0.2
-        version: 4.0.2(@iiif/parser@4.0.6)
-      '@iiif/parser':
         specifier: ^4.0.6
-        version: 4.0.6
+        version: 4.0.6(@iiif/parser@4.0.7)
+      '@iiif/parser':
+        specifier: ^4.0.7
+        version: 4.0.7
       mitt:
         specifier: ^3.0.1
         version: 3.0.1
@@ -37,8 +37,8 @@ importers:
         version: 4.5.7(@types/react@18.3.3)(react@19.3.0)
     devDependencies:
       '@atlas-viewer/atlas':
-        specifier: 3.3.4
-        version: 3.3.4(@iiif/helpers@4.0.2(@iiif/parser@4.0.6))(react-dom@19.3.0(react@19.3.0))(react-reconciler@0.33.0(react@19.3.0))(react@19.3.0)
+        specifier: 3.4.0
+        version: 3.4.0(@iiif/helpers@4.0.6(@iiif/parser@4.0.7))(react-dom@19.3.0(react@19.3.0))(react-reconciler@0.33.0(react@19.3.0))(react@19.3.0)
       '@playwright/test':
         specifier: 1.58.2
         version: 1.58.2
@@ -139,8 +139,8 @@ packages:
     resolution: {integrity: sha512-30iZtAPgz+LTIYoeivqYo853f02jBYSd5uGnGpkFV0M3xOt9aN73erkgYAmZU43x4VfqcnLxW9Kpg3R5LC4YYw==}
     engines: {node: '>=6.0.0'}
 
-  '@atlas-viewer/atlas@3.3.4':
-    resolution: {integrity: sha512-u7hokkzxzHl+pOLfij3WvqOvapXocLK2GWPHIRQNM3sKGWAMpbPzv3R1xeTugTqNPiyhTybLZ4yVM+gCkYeWiQ==}
+  '@atlas-viewer/atlas@3.4.0':
+    resolution: {integrity: sha512-1wZKkjkvVVQJrB094A4wIsRZsnD8yq1vUabNypEJzuLlD5R7wrcxQiKXIhp95At2LtkqfeoYRNB2Woik86XdWA==}
     peerDependencies:
       '@iiif/helpers': '>=1.1.0'
       react: '>=17.0'
@@ -656,14 +656,14 @@ packages:
   '@floating-ui/utils@0.2.10':
     resolution: {integrity: sha512-aGTxbpbg8/b5JfU1HXSrbH3wXZuLPJcNEcZQFMxLs3oSzgtVu6nFPkbbGGUvBcUjKV2YyB9Wxxabo+HEH9tcRQ==}
 
-  '@iiif/helpers@4.0.2':
-    resolution: {integrity: sha512-aj5T8l7Fnl+KUYt6P7BIvh84YXKIYdO+psEApcxSZ1jk9FHB4nZmblGn+ayTk2cYG7CTa6jfFFYIU/1qXt/OCQ==}
+  '@iiif/helpers@4.0.6':
+    resolution: {integrity: sha512-UPwpJhTYqXsADt7AgV/Ufk9G9N5arkylsiExU/nTpiaOsMa5yoB5SIcj04s6eNbl5N21ZuTAbjI1cNQCDZI6xg==}
     engines: {node: '>=22'}
     peerDependencies:
-      '@iiif/parser': ^4.0.0
+      '@iiif/parser': ^4.0.7
 
-  '@iiif/parser@4.0.6':
-    resolution: {integrity: sha512-kTagopHUCupiMYZK3+KJLwfPT6zd2MuyjikV51Wq6ZWQnAXqWL19sujDZ9E/F9RBRUVxLosE6SkKTQ3T90Nj1Q==}
+  '@iiif/parser@4.0.7':
+    resolution: {integrity: sha512-VbRsAsgMyai67vTl4RnatrErTczEaT+EqnZMZ0vWq72+CvTF17tzdzkx7jnePw7nikND7Z1qgG5dZuwbSYNtzA==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -1602,6 +1602,10 @@ packages:
     resolution: {integrity: sha512-EjePK1srD3P08o2j4f0ExnylqRs5B9tJjcp9t1krH2qRi8CCdsYfwe9JgSLurFBWwq4uOlipzfk5fHNvwFKr8Q==}
     engines: {node: ^14.15.0 || ^16.10.0 || >=18.0.0}
 
+  diff@8.0.2:
+    resolution: {integrity: sha512-sSuxWU5j5SR9QQji/o2qMvqRNYRDOcBTgsJ/DeCf4iSN4gW+gNMXM7wFIP+fdXZxoNiAnHUTGjCr+TSWXdRDKg==}
+    engines: {node: '>=0.3.1'}
+
   dir-glob@3.0.1:
     resolution: {integrity: sha512-WkrWp9GR4KXfKGYzOLmTuGVi1UWFfws377n9cc55/tb6DuqyF6pcQ5AbiHEshaDpY9v6oaSr2XCDidGmMwdzIA==}
     engines: {node: '>=8'}
@@ -1767,6 +1771,7 @@ packages:
   glob@13.0.6:
     resolution: {integrity: sha512-Wjlyrolmm8uDpm/ogGyXZXb1Z+Ca2B8NbJwqBVg0axK9GbBeoS7yGV6vjXnYdGm6X53iehEuxxbyiKp8QmN4Vw==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   glob@8.1.0:
     resolution: {integrity: sha512-r8hpEjiQEYlF2QU0df3dS+nxxSIreXQS1qRhMJM0Q5NDdR386C7jb7Hwwod8Fgiuex+k0GFjgft18yvxm5XoCQ==}
@@ -2821,11 +2826,11 @@ snapshots:
       '@jridgewell/gen-mapping': 0.3.5
       '@jridgewell/trace-mapping': 0.3.25
 
-  '@atlas-viewer/atlas@3.3.4(@iiif/helpers@4.0.2(@iiif/parser@4.0.6))(react-dom@19.3.0(react@19.3.0))(react-reconciler@0.33.0(react@19.3.0))(react@19.3.0)':
+  '@atlas-viewer/atlas@3.4.0(@iiif/helpers@4.0.6(@iiif/parser@4.0.7))(react-dom@19.3.0(react@19.3.0))(react-reconciler@0.33.0(react@19.3.0))(react@19.3.0)':
     dependencies:
       '@atlas-viewer/dna': 0.5.0
       '@atlas-viewer/iiif-image-api': 2.2.2
-      '@iiif/helpers': 4.0.2(@iiif/parser@4.0.6)
+      '@iiif/helpers': 4.0.6(@iiif/parser@4.0.7)
       '@iiif/presentation-3': 2.2.3
       react: 19.3.0
       react-reconciler: 0.33.0(react@19.3.0)
@@ -3280,11 +3285,12 @@ snapshots:
 
   '@floating-ui/utils@0.2.10': {}
 
-  '@iiif/helpers@4.0.2(@iiif/parser@4.0.6)':
+  '@iiif/helpers@4.0.6(@iiif/parser@4.0.7)':
     dependencies:
-      '@iiif/parser': 4.0.6
+      '@iiif/parser': 4.0.7
       '@terraformer/wkt': 2.2.1
       '@types/geojson': 7946.0.13
+      diff: 8.0.2
       mitt: 3.0.1
       typesafe-actions: 5.1.0
     optionalDependencies:
@@ -3292,7 +3298,7 @@ snapshots:
       parse-svg-path: 0.1.2
       svg-arc-to-cubic-bezier: 3.2.0
 
-  '@iiif/parser@4.0.6': {}
+  '@iiif/parser@4.0.7': {}
 
   '@iiif/presentation-3@2.2.3':
     dependencies:
@@ -4146,6 +4152,8 @@ snapshots:
       webgl-constants: 1.1.1
 
   diff-sequences@29.6.3: {}
+
+  diff@8.0.2: {}
 
   dir-glob@3.0.1:
     dependencies:
