@@ -1,5 +1,5 @@
 import { useStore } from 'zustand';
-import { useAtlasStore } from '../canvas-panel/context/atlas-store-provider';
+import { useAtlasStore } from '../canvas-panel/context/atlas-store-context';
 
 export function useCurrentAnnotationRequest() {
   const store = useAtlasStore();

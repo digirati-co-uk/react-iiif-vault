@@ -1,5 +1,5 @@
 import type { ImageOptions } from '../scene/types';
-import { HTMLPortal } from '@atlas-viewer/atlas';
+import { HTMLPortal } from '@atlas-viewer/atlas/canvas';
 import { useEffect, useId, useState, type ReactNode } from 'react';
 import { ComplexTimelineProvider, useComplexTimelineStore } from '../../context/ComplexTimelineContext';
 import type { ComplexTimelineStrategy } from '../../features/rendering-strategy/strategies';

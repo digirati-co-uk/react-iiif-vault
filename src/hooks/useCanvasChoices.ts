@@ -1,4 +1,4 @@
-import { useCanvas } from '@atlas-viewer/atlas';
+import { useCanvas } from '@atlas-viewer/atlas/canvas';
 import { ComplexChoice } from '@iiif/helpers';
 import { Handler } from 'mitt';
 import { useEffect, useMemo, useState } from 'react';

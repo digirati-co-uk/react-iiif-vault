@@ -1,7 +1,7 @@
 import { type ReactNode, useCallback, useEffect } from 'react';
 import { type RenderContextProps, useAtlasContextMenu } from '../../hooks/useAtlasContextMenu';
 import { useCanvasContainer } from '../../hooks/useCanvasContainer';
-import { useAtlasStore } from '../context/atlas-store-provider';
+import { useAtlasStore } from '../context/atlas-store-context';
 import { CanvasWorldObject as SceneWorldObject, type CanvasWorldObjectProps } from '../scene/CanvasWorldObject';
 
 export function CanvasWorldObject({ renderContextMenu, children, ...props }: CanvasWorldObjectProps & {

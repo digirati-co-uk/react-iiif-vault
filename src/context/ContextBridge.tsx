@@ -1,8 +1,9 @@
 import React, { type Context, type ReactNode, useContext, useMemo } from 'react';
-import { AtlasStoreReactContext } from '../canvas-panel/context/atlas-store-provider';
+import { AtlasStoreReactContext } from '../canvas-panel/context/atlas-store-context';
 import { SimpleViewerReactContext } from '../viewers/SimpleViewerContext';
 import { AuthRContext } from './AuthContext';
 import { ReactEventContext } from './EventContext';
+import { ImageServiceLoaderContext, useImageServiceLoader } from './ImageServiceLoaderContext';
 import { ResourceReactContext } from './ResourceContext';
 import { SearchReactContext } from './SearchContext';
 import { StrategyReactContext } from './StrategyContext';
@@ -63,6 +64,7 @@ export function CustomContextBridgeProvider(props: {
 export function useContextBridge() {
   return {
     VaultContext: useContext(ReactVaultContext),
+    ImageServiceLoader: useImageServiceLoader(),
     ResourceContext: useContext(ResourceReactContext),
     SimpleViewerReactContext: useContext(SimpleViewerReactContext),
     VisibleCanvasReactContext: useContext(VisibleCanvasReactContext),
@@ -77,11 +79,14 @@ export function useContextBridge() {
   };
 }
 
+type CapturedContexts = ReturnType<typeof useContextBridge>;
+
 export function ContextBridge(props: {
-  bridge: ReturnType<typeof useContextBridge>;
+  bridge: Omit<CapturedContexts, 'ImageServiceLoader'> & Partial<Pick<CapturedContexts, 'ImageServiceLoader'>>;
   custom?: ReturnType<typeof useCustomContextBridge>;
   children: ReactNode;
 }) {
+  const inheritedLoader = useImageServiceLoader();
   return (
     <VaultProvider vault={props.bridge.VaultContext.vault || undefined} resources={props.bridge.ResourceContext}>
       <VisibleCanvasReactContext.Provider value={props.bridge.VisibleCanvasReactContext}>
@@ -94,11 +99,13 @@ export function ContextBridge(props: {
                     <ViewerIdentifierReactContext.Provider value={props.bridge.ViewerIdentifierContext}>
                       <ContextBridgeReactContext.Provider value={props.bridge.ContextBridgeReactContext}>
                         <StrategyReactContext.Provider value={props.bridge.StrategyReactContext}>
-                          {props.custom ? (
-                            <CustomContextBridge {...props.custom}>{props.children as any}</CustomContextBridge>
-                          ) : (
-                            props.children
-                          )}
+                          <ImageServiceLoaderContext.Provider value={props.bridge.ImageServiceLoader ?? inheritedLoader}>
+                            {props.custom ? (
+                              <CustomContextBridge {...props.custom}>{props.children as any}</CustomContextBridge>
+                            ) : (
+                              props.children
+                            )}
+                          </ImageServiceLoaderContext.Provider>
                         </StrategyReactContext.Provider>
                       </ContextBridgeReactContext.Provider>
                     </ViewerIdentifierReactContext.Provider>

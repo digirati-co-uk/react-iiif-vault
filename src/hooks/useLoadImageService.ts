@@ -18,7 +18,7 @@ export function useLoadImageService() {
       if (imageService.width && imageService.height && imageService.tiles?.length) return imageService;
 
       const loaded = loadSync(imageService, { height, width });
-      if (!loaded) void load(imageService, { height, width });
+      if (!loaded) void load(imageService, { height, width }).catch(() => {});
       return loaded || undefined;
     },
     [load, loadSync]

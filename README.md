@@ -600,7 +600,7 @@ and viewer context items can contain either model (including Timeline references
 code inspecting those types must narrow them. Errors from external loading are now
 `Error | undefined`, rather than untyped values.
 
-The supported runtime is React / React DOM **19.2+**, Atlas **3.2.1+ in 3.x**,
+The supported runtime is React / React DOM **19.2+**, Atlas **3.4.0+ in 3.x**,
 and `react-reconciler ~0.33.0` (a direct dependency). Main's workspace already used
 this stack through overrides. Its advertised React 18 combination failed packed
 imports with both Atlas 3.1.0 and 3.2.1, so this branch does not advertise it.

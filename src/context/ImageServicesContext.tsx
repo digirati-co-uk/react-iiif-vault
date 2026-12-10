@@ -1,16 +1,24 @@
 import type { ImageService } from '@iiif/parser/presentation-3/types';
-import React, { useCallback, useContext } from 'react';
-import { createImageServiceStore, imageServices } from '@iiif/helpers/image-service';
+import { useCallback } from 'react';
+import { type ImageServiceLoader, createImageServiceStore, imageServices } from '@iiif/helpers/image-service';
 import { useStore } from 'zustand';
+import { defaultImageServiceLoader, useImageServiceLoader } from './ImageServiceLoaderContext';
 
 type ImageServiceStore = ReturnType<typeof createImageServiceStore>['store'];
 const pendingLoads = new WeakMap<ImageServiceStore, Map<string, Promise<ImageService | null>>>();
 
-const ImageServicesReactContext = React.createContext<ImageServiceStore>(imageServices.store);
-ImageServicesReactContext.displayName = 'ImageServicesHelper';
+const storesByLoader = new WeakMap<ImageServiceLoader, ImageServiceStore>([
+  [defaultImageServiceLoader, imageServices.store],
+]);
 
 function useImageServiceStore() {
-  return useContext(ImageServicesReactContext);
+  const loader = useImageServiceLoader();
+  let store = storesByLoader.get(loader);
+  if (!store) {
+    store = createImageServiceStore({ loader }).store;
+    storesByLoader.set(loader, store);
+  }
+  return store;
 }
 
 export function useImageServiceId(id: string) {
