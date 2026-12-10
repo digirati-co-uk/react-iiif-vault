@@ -1,4 +1,4 @@
-import { type BoxStyle, mergeStyles } from '@atlas-viewer/atlas';
+import { type BoxStyle, mergeStyles } from '@atlas-viewer/atlas/canvas';
 import { type FC, useMemo } from 'react';
 import { useAnnotationStyles } from '../../context/AnnotationStylesContext';
 import { useAnnotation } from '../../hooks/useAnnotation';

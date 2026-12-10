@@ -1,6 +1,6 @@
 import type { Runtime } from '@atlas-viewer/atlas';
 import { useEffect, useMemo } from 'react';
-import { useAtlasStore } from '../canvas-panel/context/atlas-store-provider';
+import { useAtlasStore } from '../canvas-panel/context/atlas-store-context';
 import { useSimpleViewer } from '../viewers/SimpleViewerContext';
 import { useCanvas } from './useCanvas';
 

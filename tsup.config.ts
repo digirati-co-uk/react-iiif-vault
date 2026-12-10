@@ -13,6 +13,7 @@ export default defineConfig((options: Options) => ({
     'canvas-panel': 'src/canvas-panel/index.tsx',
     utils: 'src/utils.ts',
     'presentation-4': 'src/presentation-4.tsx',
+    'presentation-4/viewer': 'src/presentation-4-viewer.tsx',
     'presentation-4/helpers': 'src/presentation-4-helpers.ts',
     'scene-panel': 'src/scene-panel/index.ts',
   },

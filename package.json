@@ -2,6 +2,9 @@
   "name": "react-iiif-vault",
   "version": "4.1.0",
   "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
   "main": "dist/index.cjs",
   "module": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -56,6 +59,16 @@
       "import": {
         "types": "./dist/presentation-4.d.ts",
         "default": "./dist/presentation-4.js"
+      }
+    },
+    "./presentation-4/viewer": {
+      "require": {
+        "types": "./dist/presentation-4/viewer.d.cts",
+        "default": "./dist/presentation-4/viewer.cjs"
+      },
+      "import": {
+        "types": "./dist/presentation-4/viewer.d.ts",
+        "default": "./dist/presentation-4/viewer.js"
       }
     },
     "./core": {

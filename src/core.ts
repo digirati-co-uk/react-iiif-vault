@@ -33,7 +33,7 @@ export * from './context/CollectionContext';
 export * from './context/ComplexTimelineContext';
 export * from './context/ControlsContext';
 export * from './context/EventContext';
-export * from './context/ImageServiceLoaderContext';
+export { ImageServiceLoaderContext, useImageServiceLoader } from './context/ImageServiceLoaderContext';
 export * from './context/ManifestContext';
 export * from './context/MediaContext';
 export * from './context/RangeContext';

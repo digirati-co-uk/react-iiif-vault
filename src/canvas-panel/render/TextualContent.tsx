@@ -1,4 +1,4 @@
-import { HTMLPortal } from '@atlas-viewer/atlas';
+import { HTMLPortal } from '@atlas-viewer/atlas/canvas';
 import { TextualContentStrategy } from '../../features/rendering-strategy/textual-content-strategy';
 import { LocaleString } from '../../utility/i18n-utils';
 

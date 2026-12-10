@@ -1,6 +1,11 @@
-import { useCallback } from 'react';
+import { Suspense, lazy, useCallback } from 'react';
 import { create } from 'zustand';
-import { RenderHighlightAnnotation } from '../canvas-panel/render/HighlightAnnotation';
+
+const RenderHighlightAnnotation = lazy(() =>
+  import('../canvas-panel/render/HighlightAnnotation').then((m) => ({
+    default: m.RenderHighlightAnnotation,
+  })),
+);
 
 export type RenderContextProps = {
   canvasId?: string;
@@ -61,16 +66,18 @@ export function useAtlasContextMenu(
   const menu = (
     <>
       {renderContextMenu && isMenuOpen && (
-        <RenderHighlightAnnotation
-          dismissable
-          placement="bottom-start"
-          isOpen={isMenuOpen}
-          onOpenChange={setIsMenuOpen}
-          annotation={{ id }}
-          target={{ x: menuPosition.x, y: menuPosition.y, height: 1, width: 1 }}
-        >
-          {isMenuOpen && renderContextMenu({ canvasId, position: menuPosition, close: () => setIsMenuOpen(false) })}
-        </RenderHighlightAnnotation>
+        <Suspense fallback={null}>
+          <RenderHighlightAnnotation
+            dismissable
+            placement="bottom-start"
+            isOpen={isMenuOpen}
+            onOpenChange={setIsMenuOpen}
+            annotation={{ id }}
+            target={{ x: menuPosition.x, y: menuPosition.y, height: 1, width: 1 }}
+          >
+            {isMenuOpen && renderContextMenu({ canvasId, position: menuPosition, close: () => setIsMenuOpen(false) })}
+          </RenderHighlightAnnotation>
+        </Suspense>
       )}
     </>
   );
