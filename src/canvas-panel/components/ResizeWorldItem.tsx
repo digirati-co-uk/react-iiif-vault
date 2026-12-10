@@ -1,4 +1,4 @@
-import { HTMLPortal, useResizeWorldItem } from '@atlas-viewer/atlas/canvas';
+import { HTMLPortal, useResizeWorldItem } from '@atlas-viewer/atlas';
 import { type CSSProperties, type ReactNode, useMemo } from 'react';
 
 type ResizeWorldItemProps = JSX.IntrinsicElements['worldObject'] & {

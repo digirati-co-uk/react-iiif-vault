@@ -1,4 +1,4 @@
-import { HTMLPortal } from '@atlas-viewer/atlas/canvas';
+import { HTMLPortal } from '@atlas-viewer/atlas';
 import type { ImageService, InternationalString } from '@iiif/parser/presentation-3/types';
 import { LocaleString } from '../../utility/i18n-utils';
 import { RenderImageService as SceneImageService, type ImageServiceProps } from '../scene/ImageService';
