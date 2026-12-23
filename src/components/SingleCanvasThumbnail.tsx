@@ -58,7 +58,12 @@ function Inner({ fallback, size, classes, showLabel, alt, dereference = false }:
 
   const thumbnail = useThumbnail({ width, height, allowUnsafe: true }, dereference);
 
-  if (!thumbnail || thumbnail.type !== 'fixed') {
+  // An unknown-size candidate can also be the full painting. Only trust one
+  // explicitly listed as a thumbnail on this canvas.
+  const explicitThumbnail =
+    thumbnail?.type === 'unknown' && canvas?.thumbnail?.some((item) => item.id === thumbnail.id);
+
+  if (!thumbnail || (thumbnail.type !== 'fixed' && !explicitThumbnail)) {
     return <>{fallback}</>;
   }
 
