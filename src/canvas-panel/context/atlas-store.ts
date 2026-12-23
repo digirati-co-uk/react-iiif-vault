@@ -1,3 +1,4 @@
+import { createCamera, type AtlasCamera } from '@atlas-viewer/atlas/standalone';
 import {
   configurePolygonHelper,
   polygonRequestOptions,
@@ -54,6 +55,7 @@ export interface AtlasStore {
   /** Switch to the stamp tool with a custom template shape, placed and scaled by the tool. */
   selectStamp(shape: InputShape): void;
   mode: ViewerMode;
+  camera: AtlasCamera | null;
   runtime: Runtime | null;
   tool: {
     enabled: boolean;
@@ -351,7 +353,17 @@ export function createAtlasStore({
   const { snap: _snap, ...helperOptions } = polygonOptions;
   const store = createStore<AtlasStore>((set, get) => {
     let runtime: Runtime | null = null;
-    let runtimeSubscriptions: Array<() => void> = [];
+    let releaseCamera: (() => void) | undefined;
+
+    function nudge(dx: number, dy: number, amount?: number) {
+      const { camera } = get();
+      if (!camera || !runtime) return;
+      const view = runtime.getViewport();
+      void camera.panTo({
+        x: view.x + view.width / 2 + dx * (amount ?? view.width / 10),
+        y: view.y + view.height / 2 + dy * (amount ?? view.height / 10),
+      });
+    }
 
     const onSave = (input: { id?: string; open: boolean; points: Array<Point> }) => {
       if (!get().tool.requestId || polygons.state.slowState.noShape) return;
@@ -398,6 +410,7 @@ export function createAtlasStore({
         requestId: null,
         canvasId: null,
       },
+      camera: null,
       runtime: null,
       requestType: null,
       requests: {},
@@ -720,26 +733,28 @@ export function createAtlasStore({
       },
 
       setAtlasRuntime: (newRuntime: Runtime) => {
-        runtimeSubscriptions.forEach((unsubscribe) => unsubscribe());
+        if (runtime === newRuntime || newRuntime.isDisposed) return;
+        releaseCamera?.();
         runtime = newRuntime;
-        events.emit('atlas.ready', { runtime: newRuntime });
+        const camera = createCamera(newRuntime);
         const scale = () => {
-          const zoom = runtime?._lastGoodScale;
-          if (zoom && zoom > 0 && Math.abs(helper.state.scale - 1 / zoom) > 1e-7) helper.setScale(1 / zoom);
+          const zoom = newRuntime.getScaleFactor();
+          if (zoom > 0 && Math.abs(helper.state.scale - 1 / zoom) > 1e-7) helper.setScale(1 / zoom);
         };
+        const unsubscribe = newRuntime.addViewportChangeListener(scale);
+        releaseCamera = newRuntime.onDispose(() => {
+          unsubscribe();
+          if (runtime !== newRuntime) return;
+          runtime = null;
+          releaseCamera = undefined;
+          set({ stableViewport: null, runtime: null, camera: null });
+        });
         scale();
-        runtimeSubscriptions = [runtime.world.addLayoutSubscriber(scale), runtime.registerHook('useAfterFrame', scale)];
-
-        set({ runtime });
-        // @todo set up events etc.
+        set({ runtime, camera });
+        events.emit('atlas.ready', { runtime: newRuntime });
       },
 
-      clearAtlasRuntime: () => {
-        runtimeSubscriptions.forEach((unsubscribe) => unsubscribe());
-        runtimeSubscriptions = [];
-        runtime = null;
-        set({ stableViewport: null, runtime: null });
-      },
+      clearAtlasRuntime: () => releaseCamera?.(),
 
       setCanvasRelativePosition: (canvasId: string, position) => {
         set((state) => ({
@@ -763,69 +778,13 @@ export function createAtlasStore({
       },
 
       // Navigation controls
-      nudgeLeft: (amount?: number) => {
-        if (!runtime) return;
-        const viewport = runtime.getViewport();
-        const nudgeAmount = amount ?? viewport.width * 0.1;
-        runtime.world.gotoRegion({
-          x: viewport.x - nudgeAmount,
-          y: viewport.y,
-          width: viewport.width,
-          height: viewport.height,
-          nudge: true,
-        });
-      },
-
-      nudgeRight: (amount?: number) => {
-        if (!runtime) return;
-        const viewport = runtime.getViewport();
-        const nudgeAmount = amount ?? viewport.width * 0.1;
-        runtime.world.gotoRegion({
-          x: viewport.x + nudgeAmount,
-          y: viewport.y,
-          width: viewport.width,
-          height: viewport.height,
-          nudge: true,
-        });
-      },
-
-      nudgeUp: (amount?: number) => {
-        if (!runtime) return;
-        const viewport = runtime.getViewport();
-        const nudgeAmount = amount ?? viewport.height * 0.1;
-        runtime.world.gotoRegion({
-          x: viewport.x,
-          y: viewport.y - nudgeAmount,
-          width: viewport.width,
-          height: viewport.height,
-          nudge: true,
-        });
-      },
-
-      nudgeDown: (amount?: number) => {
-        if (!runtime) return;
-        const viewport = runtime.getViewport();
-        const nudgeAmount = amount ?? viewport.height * 0.1;
-        runtime.world.gotoRegion({
-          x: viewport.x,
-          y: viewport.y + nudgeAmount,
-          width: viewport.width,
-          height: viewport.height,
-          nudge: true,
-        });
-      },
-
-      zoomIn: () => {
-        runtime?.world?.zoomIn();
-      },
-
-      zoomOut: () => {
-        runtime?.world?.zoomOut();
-      },
-
-      goHome: () => {
-        runtime?.world?.goHome();
-      },
+      nudgeLeft: (amount) => nudge(-1, 0, amount),
+      nudgeRight: (amount) => nudge(1, 0, amount),
+      nudgeUp: (amount) => nudge(0, -1, amount),
+      nudgeDown: (amount) => nudge(0, 1, amount),
+      zoomIn: () => { void get().camera?.zoomBy(2); },
+      zoomOut: () => { void get().camera?.zoomBy(0.5); },
+      goHome: () => { void get().camera?.home(); },
 
       goToRegion: (region: {
         x: number;

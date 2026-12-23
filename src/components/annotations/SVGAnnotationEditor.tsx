@@ -53,6 +53,8 @@ export function SVGAnnotationEditor(props: CreateCustomShapeProps) {
     canvas.style.touchAction = 'none';
     const down = (event: PointerEvent) => {
       if (event.button !== 0) return;
+      // Keep the browser's compatibility mousedown from moving focus back to the canvas.
+      if (event.cancelable) event.preventDefault();
       try {
         canvas.setPointerCapture(event.pointerId);
       } catch {

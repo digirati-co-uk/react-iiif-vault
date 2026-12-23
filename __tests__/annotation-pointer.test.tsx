@@ -202,6 +202,8 @@ describe('annotation pointer input', () => {
     let beforeFrame = () => {};
     const runtime = {
       world,
+      options: { frameMode: "always" },
+      getScaleFactor: () => 1,
       viewerToWorld: (x: number, y: number) => ({ x, y }),
       registerHook: (name: string, hook: () => void) => {
         if (name === 'useBeforeFrame') beforeFrame = hook;

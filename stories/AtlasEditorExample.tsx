@@ -122,7 +122,7 @@ function EditingTools({
           Start again
         </button>
       </div>
-      <p className="status" role="status">
+      <p className="status" role="status" aria-label="Drawing status">
         {isActive
           ? 'Changes stay editable until you save. Use two fingers to pan and pinch while drawing, or use Hand. Adding a second finger cancels the current stroke; lift both before drawing again.'
           : data

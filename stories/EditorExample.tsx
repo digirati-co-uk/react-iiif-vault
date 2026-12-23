@@ -162,7 +162,7 @@ function EditorSession({
         </button>
         <button onClick={() => begin(saved || shape)}>Start again</button>
       </div>
-      <p className="status" role="status">
+      <p className="status" role="status" aria-label="Drawing status">
         {!active
           ? 'Editing finished. Start again to make another change.'
           : state.transitioning

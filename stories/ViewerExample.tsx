@@ -10,7 +10,7 @@ import { PolygonPreview } from '../src/components/annotations/PolygonPreview';
 import { useSvgEditorControls } from '../src/hooks/useSvgEditorControls';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Vault } from '@iiif/helpers/vault';
-import { CanvasPanel } from '../src/canvas-panel';
+import { CanvasPanel, useCamera, useCameraState, type CameraHandle } from '../src/canvas-panel';
 import { VaultProvider } from '../src/context/VaultContext';
 import { SequenceThumbnails } from '../src/components/SequenceThumbnails';
 import { ManifestMetadata } from '../src/components/ManifestMetadata';
@@ -106,6 +106,11 @@ export interface ViewerExampleProps {
   rotation?: number;
   manifestUrl?: string;
 }
+function ZoomLevel({ camera }: { camera: CameraHandle }) {
+  const percent = useCameraState(camera, (view) => Math.round(view.zoom * 100));
+  return <output aria-label="Zoom relative to home">{percent === undefined ? '–' : percent + '%'}</output>;
+}
+
 export function ViewerExample({
   kind = 'images',
   direction = 'left-to-right',
@@ -116,6 +121,7 @@ export function ViewerExample({
   rotation = 0,
   manifestUrl,
 }: ViewerExampleProps) {
+  const camera = useCamera();
   const viewer = useRef<SimpleViewerContext>(null);
   const [drawings, setDrawings] = useState<SavedDrawing[]>([]);
   const { vault, id, events } = useMemo(() => {
@@ -143,6 +149,7 @@ export function ViewerExample({
       <EventEmitterProvider emitter={events}>
         <VaultProvider vault={vault}>
           <CanvasPanel
+            camera={camera}
             ref={viewer}
             manifest={manifestUrl || id}
             height={480}
@@ -168,6 +175,7 @@ export function ViewerExample({
           >
             {editing && <DrawingTools onSave={(drawing) => setDrawings((items) => [...items, drawing])} />}
             <div className="toolbar">
+              <ZoomLevel camera={camera} />
               <button onClick={() => viewer.current?.previousCanvas()}>Previous page</button>
               <button onClick={() => viewer.current?.nextCanvas()}>Next page</button>
             </div>

@@ -1,4 +1,5 @@
-import { type ReactNode, useEffect, useMemo } from 'react';
+import type { WorldObject } from '@atlas-viewer/atlas';
+import { type ReactNode, type Ref, useEffect, useMemo } from 'react';
 
 import { useStrategy } from '../../context/StrategyContext';
 
@@ -13,6 +14,8 @@ export interface CanvasWorldObjectProps {
   y?: number;
   keepCanvasScale?: boolean;
   children?: ReactNode;
+  /** Mounted Atlas node for fitting regions in canvas coordinates. */
+  nodeRef?: Ref<WorldObject>;
   events?: Record<string, unknown>;
   onPositionChange?: (
     canvasId: string,
@@ -24,6 +27,7 @@ export function CanvasWorldObject({
   x = 0,
   y = 0,
   keepCanvasScale = true,
+  nodeRef,
   events,
   onPositionChange,
   children,
@@ -75,6 +79,7 @@ export function CanvasWorldObject({
       y={y}
       {...events}
       {...elementProps}
+      {...(nodeRef ? { ref: nodeRef } : {})}
     >
       {children}
     </world-object>

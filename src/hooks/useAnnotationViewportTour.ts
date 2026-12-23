@@ -14,6 +14,8 @@ export type UseAnnotationViewportTourOptions = {
   containerRef?: { current: HTMLElement | null } | null;
   enabled?: boolean;
   padding?: number;
+  /** Reserved left inset in CSS pixels after the opening view. */
+  sidebarWidth?: number;
   easing?: EasingInput;
   reportEveryFrame?: boolean;
   loop?: boolean;
@@ -31,6 +33,7 @@ export function useAnnotationViewportTour(options: UseAnnotationViewportTourOpti
     containerRef,
     enabled = true,
     padding = 40,
+    sidebarWidth = 440,
     easing,
     reportEveryFrame = false,
     loop = false,
@@ -41,6 +44,7 @@ export function useAnnotationViewportTour(options: UseAnnotationViewportTourOpti
   } = options;
 
   const atlasStore = useAtlasStore();
+  const camera = useStore(atlasStore, (s) => s.camera);
   const runtime = useStore(atlasStore, (s) => s.runtime);
 
   const regions = useMemo(() => {
@@ -88,15 +92,12 @@ export function useAnnotationViewportTour(options: UseAnnotationViewportTourOpti
   });
 
   useEffect(() => {
-    if (!runtime) return;
-    if (!tour.rect) return;
-
-    runtime.world.gotoRegion({
-      ...tour.rect,
-      padding,
-      paddingPx: tour.currentIndex === 0 ? undefined : { left: 440, top: padding, bottom: padding, right: padding },
+    if (!camera || !tour.rect || !enabled) return;
+    void camera.fit(tour.rect, {
+      duration: 0,
+      padding: tour.currentIndex === 0 ? padding : { left: sidebarWidth, top: padding, bottom: padding, right: padding },
     });
-  }, [runtime, tour.rect, padding]);
+  }, [camera, enabled, tour.rect, tour.currentIndex, padding, sidebarWidth]);
 
   return {
     regions,

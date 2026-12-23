@@ -8,7 +8,7 @@ import ts from 'typescript';
 const root = resolve(process.argv[2] || dirname(fileURLToPath(import.meta.url)) + '/..');
 const pkg = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8'));
 const require = createRequire(resolve(root, 'package.json'));
-const forbidden = /^(?:react-dom|preact|@floating-ui|polygon-editor)(?:\/|$)|^@atlas-viewer\/atlas(?:$|\/(?!react(?:\/|$)))/;
+const forbidden = /^(?:react-dom|preact|@floating-ui|polygon-editor)(?:\/|$)|^@atlas-viewer\/atlas(?:$|\/(?!(?:react|iiif)(?:\/|$)))/;
 const seen = new Set();
 function inspect(file) {
   if (seen.has(file) || file.endsWith('.json')) return;
