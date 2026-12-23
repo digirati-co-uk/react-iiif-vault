@@ -37,8 +37,8 @@ importers:
         version: 4.5.7(@types/react@18.3.3)(react@19.3.0)
     devDependencies:
       '@atlas-viewer/atlas':
-        specifier: 4.0.0
-        version: 4.0.0(polygon-editor@1.0.0)(react-dom@19.3.0(react@19.3.0))(react-reconciler@0.33.0(react@19.3.0))(react@19.3.0)
+        specifier: 4.0.1
+        version: 4.0.1(polygon-editor@1.0.0)(react-dom@19.3.0(react@19.3.0))(react-reconciler@0.33.0(react@19.3.0))(react@19.3.0)
       '@playwright/test':
         specifier: 1.58.2
         version: 1.58.2
@@ -139,8 +139,8 @@ packages:
     resolution: {integrity: sha512-30iZtAPgz+LTIYoeivqYo853f02jBYSd5uGnGpkFV0M3xOt9aN73erkgYAmZU43x4VfqcnLxW9Kpg3R5LC4YYw==}
     engines: {node: '>=6.0.0'}
 
-  '@atlas-viewer/atlas@4.0.0':
-    resolution: {integrity: sha512-8CuG20jZQwODC4ncZrl/6pa+yjvhovS8FaGF/mvRWIqkhJoKmCwJnts17JQuUV3DpzU3eIFyWavt87/YiUwz+w==}
+  '@atlas-viewer/atlas@4.0.1':
+    resolution: {integrity: sha512-ilTWHujfdF8RdITD2KLIk5oP2HRCSxw9wstdBnlelICXjX164+dYafs1N6Zz+F88ossCULRH4e/SFm4ISw2vkw==}
     peerDependencies:
       polygon-editor: ^1.0.0
       react: ^18.2.0 || ^19.2.0
@@ -2835,7 +2835,7 @@ snapshots:
       '@jridgewell/gen-mapping': 0.3.5
       '@jridgewell/trace-mapping': 0.3.25
 
-  '@atlas-viewer/atlas@4.0.0(polygon-editor@1.0.0)(react-dom@19.3.0(react@19.3.0))(react-reconciler@0.33.0(react@19.3.0))(react@19.3.0)':
+  '@atlas-viewer/atlas@4.0.1(polygon-editor@1.0.0)(react-dom@19.3.0(react@19.3.0))(react-reconciler@0.33.0(react@19.3.0))(react@19.3.0)':
     dependencies:
       '@atlas-viewer/dna': 0.5.0
       '@atlas-viewer/iiif-image-api': 2.2.2
