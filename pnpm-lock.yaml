@@ -37,8 +37,8 @@ importers:
         version: 4.5.7(@types/react@18.3.3)(react@19.3.0)
     devDependencies:
       '@atlas-viewer/atlas':
-        specifier: 3.4.0
-        version: 3.4.0(@iiif/helpers@4.0.6(@iiif/parser@4.0.7))(react-dom@19.3.0(react@19.3.0))(react-reconciler@0.33.0(react@19.3.0))(react@19.3.0)
+        specifier: 4.0.1
+        version: 4.0.1(polygon-editor@1.0.0)(react-dom@19.3.0(react@19.3.0))(react-reconciler@0.33.0(react@19.3.0))(react@19.3.0)
       '@playwright/test':
         specifier: 1.58.2
         version: 1.58.2
@@ -139,18 +139,24 @@ packages:
     resolution: {integrity: sha512-30iZtAPgz+LTIYoeivqYo853f02jBYSd5uGnGpkFV0M3xOt9aN73erkgYAmZU43x4VfqcnLxW9Kpg3R5LC4YYw==}
     engines: {node: '>=6.0.0'}
 
-  '@atlas-viewer/atlas@3.4.0':
-    resolution: {integrity: sha512-1wZKkjkvVVQJrB094A4wIsRZsnD8yq1vUabNypEJzuLlD5R7wrcxQiKXIhp95At2LtkqfeoYRNB2Woik86XdWA==}
+  '@atlas-viewer/atlas@4.0.1':
+    resolution: {integrity: sha512-ilTWHujfdF8RdITD2KLIk5oP2HRCSxw9wstdBnlelICXjX164+dYafs1N6Zz+F88ossCULRH4e/SFm4ISw2vkw==}
     peerDependencies:
-      '@iiif/helpers': '>=1.1.0'
-      react: '>=17.0'
-      react-dom: '>=17.0'
+      polygon-editor: ^1.0.0
+      react: ^18.2.0 || ^19.2.0
+      react-dom: ^18.2.0 || ^19.2.0
       react-native: '*'
-      react-reconciler: '>=0.29.0'
+      react-reconciler: ~0.29.0 || ~0.33.0
     peerDependenciesMeta:
+      polygon-editor:
+        optional: true
+      react:
+        optional: true
       react-dom:
         optional: true
       react-native:
+        optional: true
+      react-reconciler:
         optional: true
 
   '@atlas-viewer/dna@0.5.0':
@@ -666,6 +672,9 @@ packages:
     resolution: {integrity: sha512-VbRsAsgMyai67vTl4RnatrErTczEaT+EqnZMZ0vWq72+CvTF17tzdzkx7jnePw7nikND7Z1qgG5dZuwbSYNtzA==}
     engines: {node: '>=22'}
     hasBin: true
+
+  '@iiif/presentation-3-normalized@0.9.7':
+    resolution: {integrity: sha512-Aqk0sYBFIH5W3wmVxW02tnAFbNzUU5oPygGQjvszB3PP2nSkFQ1skVjqJhQPPZTyi/de1qcJUrgSy0vp6s+c5A==}
 
   '@iiif/presentation-3@2.2.3':
     resolution: {integrity: sha512-xCLbUr9euqegsrxGe65M2fWbv6gKpiUhHXCpOn+V+qtawkMbOSNWbYOISo2aLQdYVg4DGYD0g2bMzSCF33uNOQ==}
@@ -2826,17 +2835,19 @@ snapshots:
       '@jridgewell/gen-mapping': 0.3.5
       '@jridgewell/trace-mapping': 0.3.25
 
-  '@atlas-viewer/atlas@3.4.0(@iiif/helpers@4.0.6(@iiif/parser@4.0.7))(react-dom@19.3.0(react@19.3.0))(react-reconciler@0.33.0(react@19.3.0))(react@19.3.0)':
+  '@atlas-viewer/atlas@4.0.1(polygon-editor@1.0.0)(react-dom@19.3.0(react@19.3.0))(react-reconciler@0.33.0(react@19.3.0))(react@19.3.0)':
     dependencies:
       '@atlas-viewer/dna': 0.5.0
       '@atlas-viewer/iiif-image-api': 2.2.2
-      '@iiif/helpers': 4.0.6(@iiif/parser@4.0.7)
       '@iiif/presentation-3': 2.2.3
-      react: 19.3.0
-      react-reconciler: 0.33.0(react@19.3.0)
+      '@iiif/presentation-3-normalized': 0.9.7
+      mitt: 3.0.1
       scheduler: 0.27.0
     optionalDependencies:
+      polygon-editor: 1.0.0
+      react: 19.3.0
       react-dom: 19.3.0(react@19.3.0)
+      react-reconciler: 0.33.0(react@19.3.0)
 
   '@atlas-viewer/dna@0.5.0': {}
 
@@ -3299,6 +3310,10 @@ snapshots:
       svg-arc-to-cubic-bezier: 3.2.0
 
   '@iiif/parser@4.0.7': {}
+
+  '@iiif/presentation-3-normalized@0.9.7':
+    dependencies:
+      '@iiif/presentation-3': 2.2.3
 
   '@iiif/presentation-3@2.2.3':
     dependencies:

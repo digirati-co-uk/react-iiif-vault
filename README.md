@@ -5,7 +5,7 @@ It is built on `@iiif/helpers` ([Repository](https://github.com/IIIF-Commons/iii
 request, parse, upgrade and store IIIF. It also contains the React implementation of [Canvas Panel](https://github.com/digirati-co-uk/iiif-canvas-panel) which is built on [Atlas Viewer](https://github.com/atlas-viewer/atlas).
 
 ```
-npm i react-iiif-vault
+npm i react-iiif-vault @atlas-viewer/atlas@^4 react-reconciler@~0.33.0
 ```
 
 It is recommended to install the helpers too, and the TypeScript types for IIIF, if you are using TypeScript.
@@ -15,7 +15,7 @@ npm i @iiif/helpers @iiif/presentation-3
 
 ## Canvas Panel
 
-Annotation drawing supports two-finger pan and pinch with Atlas 3.3.3 or later. One finger draws; adding a
+Canvas Panel uses Atlas 4. One finger draws. Adding a
 second finger cancels the current stroke and navigates the canvas. Lift all fingers before drawing again.
 To disable navigation while drawing, pass `controllerConfig={{ sketchTouchNavigation: 'none' }}` to
 `CanvasPanel.Viewer`.
@@ -30,6 +30,30 @@ function MyViewer() {
   return <CanvasPanel manifest="https://digirati-co-uk.github.io/wunder.json" />
 }
 ```
+
+For controls outside the panel, pass a camera handle to the viewer. The handle
+follows page changes. A selector lets the control subscribe to just the displayed
+zoom percentage, where 100% is the home view.
+
+```tsx
+import { CanvasPanel, useCamera, useCameraState } from 'react-iiif-vault/canvas-panel';
+
+function Reader({ manifest }: { manifest: string }) {
+  const camera = useCamera();
+  const zoom = useCameraState(camera, view => Math.round(view.zoom * 100));
+  return (
+    <>
+      <CanvasPanel manifest={manifest} camera={camera} />
+      <button disabled={zoom === undefined} onClick={() => camera.home()}>
+        Reset zoom {zoom === undefined ? '' : `(${zoom}%)`}
+      </button>
+    </>
+  );
+}
+```
+
+Inside the viewer provider, `useViewerCamera()` gives you the mounted camera.
+It returns `null` while the viewer is unavailable.
 
 There are a lot of options you can pass to Canvas Panel to customise the way it renders IIIF and also
 slots for inserting UI that will have access to the [Contexts](https://react.dev/learn/passing-data-deeply-with-context) provided by the library.
@@ -600,11 +624,10 @@ and viewer context items can contain either model (including Timeline references
 code inspecting those types must narrow them. Errors from external loading are now
 `Error | undefined`, rather than untyped values.
 
-The supported runtime is React / React DOM **19.2+**, Atlas **3.4.0+ in 3.x**,
-and `react-reconciler ~0.33.0` (a direct dependency). Main's workspace already used
-this stack through overrides. Its advertised React 18 combination failed packed
-imports with both Atlas 3.1.0 and 3.2.1, so this branch does not advertise it.
-Restoring React 18 requires an upstream Atlas compatibility fix and consumer tests.
+Canvas Panel requires matching React and React DOM **19.2+ within 19.x**, Atlas **4.x**
+and `react-reconciler ~0.33.0`. Install the reconciler alongside Atlas when upgrading.
+The viewer uses Atlas 4 camera controls and image-level planning, so applications
+pinned to Atlas 3 must upgrade Atlas together with Vault.
 
 For the UMD bundle, provide matching `React`, `ReactDOM`, and `ReactReconciler`
 globals. The package keeps its root, `/canvas-panel`, and `/utils` ESM/CommonJS

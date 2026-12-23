@@ -42,6 +42,10 @@ export interface CanvasPanelProps {
   runtimeOptions?: any;
   renderPreset?: any;
   name?: string;
+  camera?: AtlasProps['camera'];
+  motion?: AtlasProps['motion'];
+  keyboard?: AtlasProps['keyboard'];
+  initialView?: AtlasProps['initialView'];
   padding?: AtlasProps['homePaddingPx'];
 
   // Inner props
@@ -69,6 +73,10 @@ interface InnerProps {
   renderPreset?: any;
   runtimeOptions?: any;
   height?: number;
+  camera?: AtlasProps['camera'];
+  motion?: AtlasProps['motion'];
+  keyboard?: AtlasProps['keyboard'];
+  initialView?: AtlasProps['initialView'];
   padding?: AtlasProps['homePaddingPx'];
   canvasProps?: CanvasPanelProps['canvasProps'];
   spacing?: number;
@@ -128,6 +136,10 @@ const Inner = forwardRef<SimpleViewerContext, InnerProps>(function Inner(props, 
         renderPreset={props.renderPreset}
         runtimeOptions={props.runtimeOptions}
         updateViewportTimeout={props.updateViewportTimeout}
+        camera={props.camera}
+        motion={props.motion}
+        keyboard={props.keyboard}
+        initialView={props.initialView}
         homePaddingPx={props.padding}
       >
         {items.map((canvas, idx) => {
@@ -211,6 +223,10 @@ export const CanvasPanel = forwardRef<SimpleViewerContext, CanvasPanelProps>(fun
     renderContextMenu,
     keepCanvasScale,
     renderAnnotationContextMenu,
+    camera,
+    motion,
+    keyboard,
+    initialView,
     padding,
     rotation,
     ...props
@@ -241,6 +257,10 @@ export const CanvasPanel = forwardRef<SimpleViewerContext, CanvasPanelProps>(fun
             renderContextMenu={renderContextMenu}
             keepCanvasScale={keepCanvasScale}
             renderAnnotationContextMenu={renderAnnotationContextMenu}
+            camera={camera}
+            motion={motion}
+            keyboard={keyboard}
+            initialView={initialView}
             padding={padding}
             rotation={rotation}
           >
@@ -266,3 +286,11 @@ CanvasPanel.VideoHTML = VideoHTML;
 CanvasPanel.ModelHTML = ModelHTML;
 CanvasPanel.PlaceholderCanvas = PlaceholderCanvas;
 CanvasPanel.getAtlasStoreByName = getAtlasStoreByName;
+
+export { useViewerCamera } from './useViewerCamera';
+export { createCamera, type AtlasCamera, type CameraState, type CameraFitOptions } from '@atlas-viewer/atlas/standalone';
+export {
+  useCamera, useCameraState, useCameraTour, useTourState, ScrollTour, Path, HtmlAnchor,
+  type CameraHandle, type CameraStop, type CameraTour, type TourOptions, type TourState,
+} from '@atlas-viewer/atlas/canvas';
+export type { WorldObject } from '@atlas-viewer/atlas';

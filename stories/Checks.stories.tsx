@@ -17,6 +17,6 @@ export const SaveTriangle: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole('button', { name: 'Save annotation' }));
-    await expect(canvas.getByRole('status')).toHaveTextContent('Editing finished');
+    await expect(canvas.getByRole('status', { name: 'Drawing status' })).toHaveTextContent('Editing finished');
   },
 };

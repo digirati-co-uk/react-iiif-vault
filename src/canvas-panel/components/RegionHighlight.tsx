@@ -1,14 +1,7 @@
-import type { BoxStyle } from '@atlas-viewer/atlas';
-import { useCallback } from 'react';
+import type { BoxStyle, Projection, ResizeConstraint } from '@atlas-viewer/atlas/canvas';
 import { ResizeWorldItem } from './ResizeWorldItem';
 
-type RegionHighlightType = {
-  id: any;
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-};
+type RegionHighlightType = Projection & { id: any };
 
 export function RegionHighlight({
   id,
@@ -17,6 +10,7 @@ export function RegionHighlight({
   onClick,
   onHover,
   onSave,
+  constrain,
   aspectRatio,
   maintainAspectRatio,
   disableCardinalControls,
@@ -29,28 +23,13 @@ export function RegionHighlight({
   onSave?: (annotation: RegionHighlightType) => void;
   onClick?: (annotation: RegionHighlightType) => void;
   onHover?: (annotation: RegionHighlightType) => void;
+  constrain?: ResizeConstraint;
   aspectRatio?: number;
   maintainAspectRatio?: boolean;
   disableCardinalControls?: boolean;
   interactive?: boolean;
   style?: BoxStyle;
 }) {
-  const saveCallback = useCallback(
-    (bounds: any) => {
-      if (isEditing) {
-        onSave?.({
-          id: region.id,
-          x: region.x,
-          y: region.y,
-          height: region.height,
-          width: region.width,
-          ...bounds,
-        });
-      }
-    },
-    [onSave, isEditing, region.id, region.x, region.y, region.height, region.width],
-  );
-
   return (
     <ResizeWorldItem
       id={id}
@@ -60,7 +39,10 @@ export function RegionHighlight({
       aspectRatio={aspectRatio}
       height={region.height}
       resizable={isEditing}
-      onSave={saveCallback}
+      constrain={constrain}
+      onSave={(bounds) => {
+        if (isEditing) onSave?.({ id: region.id, ...bounds });
+      }}
       maintainAspectRatio={maintainAspectRatio}
       disableCardinalControls={disableCardinalControls}
     >

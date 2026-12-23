@@ -30,7 +30,7 @@ test('drawing saves a triangle and history is reactive', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Undo', exact: true })).toBeEnabled();
   await page.getByRole('button', { name: 'Finish shape', exact: true }).click();
   await page.getByRole('button', { name: 'Save annotation', exact: true }).click();
-  await expect(page.getByRole('status')).toContainText('Editing finished');
+  await expect(page.getByRole('status', { name: 'Drawing status' })).toContainText('Editing finished');
   const geometry = JSON.parse((await page.getByTestId('geometry').textContent()) || '{}');
   expect(geometry.saved.open).toBe(false);
   expect(geometry.saved.points).toHaveLength(3);
@@ -56,6 +56,7 @@ test('Atlas viewer forwards drawing input and saves an annotation', async ({ pag
   ])
     await page.mouse.click(rect.x + rect.width * x, rect.y + rect.height * y);
   await page.mouse.move(rect.x + rect.width * 0.25, rect.y + rect.height * 0.3);
+  await expect(editor).toBeFocused();
   await expect(page.getByTestId('vertex-hover')).toBeVisible();
   await expect(page.locator('canvas').first()).toHaveCSS('cursor', 'pointer');
   await expect(page.getByTestId('placement-preview')).toHaveCount(0);
@@ -176,4 +177,20 @@ test('an unscoped request uses one editor in a facing-page Atlas view', async ({
   await page.getByRole('button', { name: 'Draw an annotation', exact: true }).click();
   await expect(page.getByLabel('Drawing canvas')).toHaveCount(1);
   await expect(page.getByLabel('Drawing canvas')).toBeVisible();
+});
+
+test('a camera outside CanvasPanel follows the next spread and resets to home', async ({ page }) => {
+  await page.goto(story('read-a-manifest-viewer--facing-pages'));
+  const zoom = page.getByLabel('Zoom relative to home');
+  const button = (name: string) => page.getByRole('button', { name, exact: true });
+  await expect(zoom).toHaveText('100%');
+  await button('Zoom in').click();
+  await expect.poll(async () => Number.parseInt((await zoom.textContent()) || '0')).toBeGreaterThan(100);
+  await button('Home').click();
+  await expect(zoom).toHaveText('100%');
+  await button('Next page').click();
+  await expect(page.getByText('Page 3', { exact: true }).first()).toBeVisible();
+  await expect(zoom).toHaveText('100%');
+  await button('Zoom in').click();
+  await expect.poll(async () => Number.parseInt((await zoom.textContent()) || '0')).toBeGreaterThan(100);
 });

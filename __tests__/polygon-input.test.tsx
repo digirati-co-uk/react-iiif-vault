@@ -1,6 +1,6 @@
 import { renderHook } from '@testing-library/react';
 import { createHelper } from 'polygon-editor';
-import { expect, test } from 'vitest';
+import { expect, test, vi } from 'vitest';
 import { usePolygonInput } from '../src/hooks/usePolygonInput';
 
 const event = (x: number, y: number, extra = {}) => ({
@@ -49,4 +49,34 @@ test('a second contact cancels the gesture until every contact lifts', () => {
   input.pointerMove(event(60, 40));
   input.pointerUp(event(60, 40));
   expect(helper.state.polygon.points).toHaveLength(4);
+});
+
+test('a keyboard release belongs only to the pane that received the key press', () => {
+  const mount = () => {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('tabindex', '-1');
+    document.body.appendChild(svg);
+    const helper = createHelper({ open: true, points: [], tool: 'box' }, () => {});
+    const up = vi.spyOn(helper.key, 'up');
+    const element = { current: svg };
+    const view = renderHook(() => usePolygonInput({ helper, element, toWorld: () => null }));
+    return { svg, up, view };
+  };
+  const left = mount();
+  const right = mount();
+  try {
+    left.svg.focus();
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Shift' }));
+    right.svg.focus();
+    window.dispatchEvent(new KeyboardEvent('keyup', { key: 'Shift' }));
+    window.dispatchEvent(new KeyboardEvent('keyup', { key: 'Backspace' }));
+    expect(left.up).toHaveBeenCalledTimes(1);
+    expect(left.up).toHaveBeenCalledWith('Shift');
+    expect(right.up).not.toHaveBeenCalled();
+  } finally {
+    for (const pane of [left, right]) {
+      pane.view.unmount();
+      pane.svg.remove();
+    }
+  }
 });

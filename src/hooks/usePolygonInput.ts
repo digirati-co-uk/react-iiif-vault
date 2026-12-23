@@ -52,22 +52,34 @@ export function usePolygonInput<E extends PolygonInputEvent>({
       helper.setPointerType(event.pointerType === 'touch' ? 'touch' : event.pointerType === 'pen' ? 'pen' : 'mouse');
   }
   useEffect(() => {
+    // Pair releases with the surface that handled the press, even if focus moved.
+    const keys = new Set<string>();
     const blur = () => {
+      for (const key of keys) helper.key.up(key);
+      keys.clear();
       contacts.current.clear();
       blocked.current = false;
       reset('blur');
     };
     const up = (event: KeyboardEvent) => {
+      if (!keys.delete(event.key)) return;
       helper.key.up(event.key);
       flush();
     };
     const down = (event: KeyboardEvent) => {
       if (
+        !enabled || event.defaultPrevented || event.isComposing ||
         !element?.current?.contains(document.activeElement) ||
         /INPUT|TEXTAREA|SELECT/.test((event.target as HTMLElement)?.tagName) ||
         (event.target as HTMLElement)?.isContentEditable
       )
         return;
+      if (event.key === 'Escape' && pressed.current) {
+        reset('escape');
+        event.preventDefault();
+        return;
+      }
+      keys.add(event.key);
       if (helper.key.down(event.key)) event.preventDefault();
       flush();
     };
@@ -81,7 +93,7 @@ export function usePolygonInput<E extends PolygonInputEvent>({
       reset('unmount');
       contacts.current.clear();
     };
-  }, [helper, element]);
+  }, [helper, element, enabled]);
   useEffect(() => {
     if (!enabled) reset('disabled');
   }, [enabled, helper]);
