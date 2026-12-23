@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import type { RenderFunc } from 'polygon-editor';
 import { useStore } from 'zustand';
 import type { AtlasStoreEvents } from '../canvas-panel/context/atlas-store';
@@ -13,6 +14,11 @@ export function usePolygonHelper(render: RenderFunc) {
   useEvent<AtlasStoreEvents, 'atlas.polygon-render'>('atlas.polygon-render', ({ state, slowState, dt }) => {
     render(state, slowState, dt);
   });
+
+  // An annotation request can emit its first frame before the editor subscribes.
+  useEffect(() => {
+    if (store.getState().tool.requestId) helper.clock.flush();
+  }, [store, helper]);
 
   return { currentShape, state, helper };
 }
